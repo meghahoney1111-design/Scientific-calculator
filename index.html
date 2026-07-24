@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Calculator</title>
+
+<style>
+body {
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.calculator {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 20px;
+    width: 320px;
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    font-size: 24px;
+    text-align: right;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #475569;
+}
+
+.equal {
+    background: orange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+
+        <!-- Row 1 -->
+        <button onclick="add('Math.sin(')">sin</button>
+        <button onclick="add('Math.cos(')">cos</button>
+        <button onclick="add('Math.tan(')">tan</button>
+        <button onclick="add('(')">(</button>
+        <button onclick="add(')')">)</button>
+
+        <!-- Row 2 -->
+        <button onclick="add('Math.log10(')">log</button>
+        <button onclick="add('Math.log(')">ln</button>
+        <button onclick="add('Math.sqrt(')">√</button>
+        <button onclick="add('**')">xʸ</button>
+        <button onclick="add('Math.PI')">π</button>
+
+        <!-- Row 3 -->
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('+')">+</button>
+        <button onclick="clearDisplay()">C</button>
+
+        <!-- Row 4 -->
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('*')">×</button>
+        <button onclick="del()">DEL</button>
+
+        <!-- Row 5 -->
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('-')">−</button>
+        <button onclick="add('Math.E')">e</button>
+
+        <!-- Row 6 (UPDATED with % and #) -->
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button onclick="add('%')">%</button>
+        <button onclick="abs()">#</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+</div>
+
+<script>
+
+let display = document.getElementById("display");
+
+function add(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function del() {
+    display.value = display.value.slice(0, -1);
+}
+
+/* ABSOLUTE (# button) */
+function abs() {
+    try {
+        display.value = Math.abs(eval(display.value));
+    } catch {
+        display.value = "Error";
+    }
+}
+
+/* CALCULATION */
+function calculate() {
+    try {
+        let expr = display.value;
+
+        // % handling (basic percent)
+        expr = expr.replace(/%/g, "/100");
+
+        display.value = eval(expr);
+    } catch {
+        display.value = "Error";
+    }
+}
+
+</script>
+
+</body>
+</html>
